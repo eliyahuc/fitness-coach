@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מאמן כושר אישי</title>
+<meta name="claude:search" content="אפליקציית מאמן כושר בעברית. בוחרים רמה, מטרה, ציוד ומספר ימים, מקבלים תוכנית שבועית, מתאמנים עם טיימר ועוקבים אחר אימונים שהושלמו.">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#eef2f4;--card:#fff;--ink:#14262e;--mute:#5a6e77;--line:#d3dde1;--acc:#0f6e78;--on:#fff;--hot:#e0a100;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c22;--card:#182a32;--ink:#e8f0f2;--mute:#9db1b9;--line:#2b414b;--acc:#4cc3cc;--on:#08242a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1c22;--card:#182a32;--ink:#e8f0f2;--mute:#9db1b9;--line:#2b414b;--acc:#4cc3cc;--on:#08242a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,Arial,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px;display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start}
+h1{grid-column:1/-1;margin:0;font-size:2.2rem;font-weight:800}
+h2{margin:0 0 10px;font-size:1.2rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+label{display:block;margin-bottom:10px;color:var(--mute)}
+select,button{font:inherit;border-radius:6px;padding:8px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+select{width:100%}button{cursor:pointer}
+.main{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:500}
+:focus-visible{outline:3px solid var(--hot)}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 -4px var(--acc);font-weight:500}
+li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;text-decoration:underline dotted}details small{display:block;margin-top:6px}
+ul{list-style:none;padding:0;margin:0 0 14px}
+#clock{font-size:5rem;font-weight:800;font-variant-numeric:tabular-nums;text-align:center;line-height:1.2;color:var(--acc)}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+small{color:var(--mute)}
+@media(max-width:700px){main{grid-template-columns:1fr}}
+
+header{grid-column:1/-1;background:#0b3b47;color:#fff;border-radius:18px;padding:28px 32px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;left:-50px;top:-55px;width:120px;height:120px;border-radius:50%;border:30px solid #e0a100;box-shadow:0 0 0 14px #0b3b47,0 0 0 28px #ffffff22}
+header h1{font-size:2.4rem;line-height:1.2}header p{margin:6px 0 0;color:#c5dde2;max-width:75%}
+section{border-radius:16px;padding:22px}
+#tabs button{flex:1;border-radius:12px;padding:12px}
+[aria-pressed=true]{background:var(--acc);color:var(--on);box-shadow:none}
+#list li{align-items:start;padding:14px 0}
+#list input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+#list li>details,#list li>span{flex:1}
+#list li>b{color:var(--acc);white-space:nowrap}
+li.ok{opacity:.55}
+progress{width:100%;height:10px;accent-color:var(--hot)}
+#done{padding:12px 22px;border-radius:12px}
+#ring{width:210px;aspect-ratio:1;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,var(--hot)) calc(var(--p,0)*1%),var(--line) 0)}
+#clock{width:182px;aspect-ratio:1;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:2.8rem}
+@media(max-width:700px){main{padding:12px;gap:12px}header p{max-width:100%}header::after{display:none}}
+#cfg{margin-top:12px}#cfg[hidden]{display:none}#cfg input{display:block;width:100px;font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#phase{text-align:center;font-size:1.5rem;font-weight:800;margin:14px 0 8px}#info{text-align:center;color:var(--mute)}
+#ring{width:260px}#clock{width:228px;font-size:3.8rem}
+.fig{display:block;width:100%;max-width:460px;margin-top:8px;background:#fff;color:#333;border:1px solid #bbb;border-radius:8px;padding:6px}
+.fig:has(>g>g:only-child){max-width:180px}
+#guide{width:min(640px,94vw);max-height:92vh;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:24px;text-align:center}#guide::backdrop{background:#000a}
+#guide .fig{margin:8px auto}#guide small{display:block}#guide input{width:80px;font:inherit;padding:6px}#gc{font-size:2.4rem;font-weight:800;color:var(--acc)}button:disabled{opacity:.5}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;margin-top:10px}.cal span:not(:empty){border-radius:6px;padding:3px 0}.cal .hit{background:var(--acc);color:var(--on);font-weight:800}.cal .now{outline:2px solid var(--hot)}
+details button{margin-top:8px;display:block}
+
+main{max-width:1140px;grid-template-columns:300px 1fr}
+header{background:linear-gradient(120deg,#08313c,#11737d);box-shadow:0 14px 32px #08313c33;padding:36px 40px}
+section{box-shadow:0 6px 22px #0b3b4712}
+h2{display:flex;align-items:center;gap:10px}h2::before{content:"";width:6px;height:1.1em;border-radius:3px;background:var(--hot);flex:none}
+button,select,input{transition:border-color .15s,filter .15s}button{border-radius:10px}button:hover,select:hover{border-color:var(--acc);filter:brightness(1.06)}
+select{border-radius:10px;padding:10px;background:var(--bg)}
+#title{font-size:1.6rem}#title+small{display:block;margin-bottom:12px}
+#count+progress{appearance:none;border:0;height:12px;border-radius:9px;overflow:hidden;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--hot);border-radius:9px}progress::-moz-progress-bar{background:var(--hot)}
+#list{counter-reset:ex;margin-top:14px}
+#list li{counter-increment:ex;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;align-items:flex-start}
+#list li:has(details[open]){border-color:var(--acc);background:var(--card)}
+#list summary{font-weight:500;font-size:1.08rem;text-decoration:none}#list summary::before{content:counter(ex) ". ";color:var(--mute)}
+#list summary{list-style:none}#list summary::after{content:" ▾";color:var(--acc)}#list details[open] summary::after{content:" ▴"}
+#list li>b{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:.92rem}
+.cal span:not(:empty){background:var(--bg)}.cal .hit{background:var(--acc)!important}
+@media(max-width:700px){main{grid-template-columns:1fr}header{padding:24px}}
+
+:root{--bg:#f3f5f9;--card:#fff;--ink:#0e1b2c;--mute:#627087;--line:#e3e8f0;--acc:#1f5eff;--on:#fff;--hot:#ff8a1f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a111d;--card:#121c2d;--ink:#eaf0fa;--mute:#98a7bf;--line:#233149;--acc:#6c98ff;--on:#08132a}}
+:root[data-theme=dark]{--bg:#0a111d;--card:#121c2d;--ink:#eaf0fa;--mute:#98a7bf;--line:#233149;--acc:#6c98ff;--on:#08132a}
+body{font-family:Heebo,Arial,sans-serif;background:radial-gradient(1000px 500px at 100% 0,#1f5eff1c,transparent),var(--bg)}
+main{max-width:1180px;gap:22px}
+header{background:radial-gradient(600px 300px at 0 100%,#ff8a1f55,transparent),linear-gradient(120deg,#0a1730,#153a82);border-radius:28px;padding:40px 44px;box-shadow:0 24px 50px #0a173040}
+header::after{display:none}header h1{font-size:3.2rem;font-weight:900;letter-spacing:-.01em}header p{color:#c3d2f3}
+#tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+#tiles div{background:#ffffff14;border:1px solid #ffffff26;border-radius:18px;padding:14px 18px;color:#c3d2f3}
+#tiles b{display:block;font-size:2.4rem;line-height:1.1;font-weight:900;color:#fff}
+section{border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 1px 2px #0e1b2c0a,0 14px 34px -18px #0e1b2c33}
+h2{font-weight:700}h2::before{background:linear-gradient(var(--hot),#ffbd59)}
+#tabs{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px}
+#tabs button{border:0;background:transparent;font-weight:500}#tabs [aria-pressed=true]{background:var(--acc);color:var(--on);box-shadow:0 8px 18px -8px var(--acc)}
+.main{background:linear-gradient(135deg,var(--acc),#4b3fe4);border:0;color:#fff;box-shadow:0 10px 22px -10px var(--acc);padding:11px 22px;border-radius:14px}
+#list li{background:var(--card);border-radius:18px;padding:18px;transition:transform .15s,box-shadow .15s}
+#list li:hover,#list li:has(details[open]){box-shadow:0 14px 28px -18px #0e1b2c66;border-color:var(--acc)}
+#list summary{font-weight:700}#list li>b{background:#1f5eff14;border:0;color:var(--acc);padding:4px 14px}
+#clock{color:var(--ink);font-weight:900}#ring{box-shadow:0 16px 40px -18px #0e1b2c66}
+@media(max-width:700px){header{padding:24px}header h1{font-size:2.2rem}#tiles b{font-size:1.6rem}}
+
+:root{--bg:#eef2f4;--card:#fff;--ink:#14262e;--mute:#5a6e77;--line:#d3dde1;--acc:#0f6e78;--on:#fff;--hot:#e0a100}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c22;--card:#182a32;--ink:#e8f0f2;--mute:#9db1b9;--line:#2b414b;--acc:#4cc3cc;--on:#08242a;--hot:#e0a100}}
+:root[data-theme=dark]{--bg:#0f1c22;--card:#182a32;--ink:#e8f0f2;--mute:#9db1b9;--line:#2b414b;--acc:#4cc3cc;--on:#08242a;--hot:#e0a100}
+body{background:var(--bg)}
+header{background:#0b3b47;box-shadow:0 18px 40px -18px #0b3b4780}
+header::after{display:block}
+.main{background:var(--acc);color:var(--on);box-shadow:none}#tabs [aria-pressed=true]{box-shadow:none}
+#list li>b{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+
+:root{--bg:#f5f3ee;--card:#fffefb;--ink:#15282c;--mute:#68736f;--line:#e4ddcd;--acc:#0e4a52;--on:#f6ecd4;--hot:#b8964f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1618;--card:#112124;--ink:#ece7da;--mute:#9aa8a5;--line:#2e3b39;--acc:#c9ab6a;--on:#14201f;--hot:#c9ab6a}}
+:root[data-theme=dark]{--bg:#0b1618;--card:#112124;--ink:#ece7da;--mute:#9aa8a5;--line:#2e3b39;--acc:#c9ab6a;--on:#14201f;--hot:#c9ab6a}
+body{background:var(--bg)}
+header{background:radial-gradient(700px 320px at 15% 0,#14606a80,transparent),#08262b;border:1px solid #c9ab6a;border-radius:8px;outline:1px solid #c9ab6a66;outline-offset:-9px;text-align:center;padding:48px 40px 36px;color:#f6ecd4}
+header::after{display:none}header h1{font-weight:900;color:#e6cf98}
+header h1::after{content:"";display:block;width:90px;height:1px;background:#c9ab6a;margin:14px auto}
+header p{max-width:100%;margin:0;color:#d5e0dd}
+#tiles{gap:0}#tiles div{background:none;border:0;border-radius:0;color:#d5e0dd}#tiles div+div{border-inline-start:1px solid #c9ab6a66}#tiles b{color:#e6cf98}
+section,#list li,#tabs,#tabs button,select,button,.main,#list li>b,#guide{border-radius:5px}
+section{box-shadow:0 18px 40px -30px #08262b66}
+h2{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:12px}h2::before{width:8px;height:8px;border-radius:0;transform:rotate(45deg);background:var(--hot)}
+.main{background:var(--acc);color:var(--on);border:1px solid var(--hot)}
+#list li>b{background:none;border:1px solid var(--hot);color:var(--ink);font-weight:400}
+#list summary{font-weight:700}
+header{border-radius:34px;outline:0;box-shadow:inset 0 0 0 7px #08262b,inset 0 0 0 8px #c9ab6a66}
+section,#guide{border-radius:26px}#list li,#tabs,.fig,#cfg input{border-radius:20px}
+button,select,.main,#tabs button,#list li>b{border-radius:999px}
+.fig.move{max-width:300px!important}
+</style>
+<style>#guide{width:min(720px,95vw);padding:22px 26px 0}#guide>progress{width:100%;height:8px}
+#guide h2{justify-content:center;font-size:2rem;border:0;margin:8px 0}#guide h2::before{display:none}
+.dots{display:flex;justify-content:center;gap:8px}.dots i{width:34px;height:7px;border-radius:9px;background:var(--line)}.dots .done{background:var(--acc)}.dots .cur{background:var(--hot)}
+#gc:empty{margin:0}#gc.ring{width:170px;aspect-ratio:1;margin:14px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--card) 86%,transparent 88%),conic-gradient(var(--hot) calc(var(--p)*1%),var(--line) 0)}
+#gc small{font-size:.95rem;color:var(--mute);font-weight:400}
+#guide .bar{position:sticky;bottom:0;background:var(--card);padding:14px 0 20px;border-top:1px solid var(--line);margin-top:8px}#guide .bar #ga{min-width:200px;font-size:1.15rem}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.sum div{border:1px solid var(--line);border-radius:18px;padding:14px}.sum b{display:block;font-size:2.2rem;color:var(--acc)}
+#guide>h2~button{margin-bottom:22px}#guide .fig.move{max-width:230px!important}#guide>progress{appearance:none;border:0;background:var(--line);border-radius:9px;overflow:hidden}#guide>progress::-webkit-progress-bar{background:var(--line)}#guide>progress::-webkit-progress-value{background:var(--hot)}</style>
+<style>#guide.full{width:100vw;max-width:100vw;height:100vh;max-height:100vh;border-radius:0}#elapsed{color:var(--mute);font-size:.9rem}.pain{display:block;margin:8px auto;max-width:260px}.warn{font-weight:700;margin:4px 0}.keys{flex-basis:100%;color:var(--mute)}button:disabled{cursor:default}</style>
+<style>.media .card{display:flex;flex-direction:column;align-items:center}.media .fig{width:100%}
+#guide.full[open]{display:flex;flex-direction:column;overflow:hidden;padding:12px 24px}
+#guide.full>progress{flex:none}
+#guide.full .cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,2fr) 3fr;grid-template-rows:100%;gap:24px}
+#guide.full .info{min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:safe center}
+#guide.full .info>*{margin-block:3px;flex:none}#guide.full .info h2{font-size:1.7rem;padding:0}
+#guide.full #gc.ring{width:min(150px,20vh);margin:4px auto}#guide.full #gc:empty{display:none}
+#guide.full .pain select{padding:4px}
+#guide.full .media{min-height:0;display:grid;grid-template-rows:100%;gap:10px}
+#guide.full .media.many{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:minmax(0,1fr)}
+#guide.full .card{min-height:0;justify-content:center;gap:6px}
+#guide.full .card .fig{flex:1 1 0;min-height:0;height:0;max-width:100%!important;margin:0;padding:2px}
+#guide.full .many .card:has(.move) .fig:not(.move){display:none}
+#guide.full .bar{position:static;flex:none;margin:6px 0 0;padding:8px 0 0}#guide.full .keys{margin:0}
+@media(max-width:800px){#guide.full[open]{overflow:auto}#guide.full .cols{display:block}#guide.full .card .fig{flex:none;height:auto}}</style>
+<style>.mus{text-align:center}.mus svg{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px}.mus small{display:block;font-size:.8rem}
+#list li>.mus{width:110px;flex:none}.muswrap .mus{max-width:260px;margin:8px auto}
+#guide.full .cols{grid-template-columns:minmax(280px,2fr) minmax(180px,1.200fr) 3fr;gap:16px}
+#guide.full .muswrap{min-height:0;display:flex;align-items:center}#guide.full .muswrap .mus{width:100%;height:100%;max-width:none;display:flex;flex-direction:column;justify-content:center;margin:0}
+#guide.full .muswrap svg{flex:1 1 0;min-height:0;height:0;max-height:420px}
+@media(max-width:700px){#list li>.mus{width:70px}#list li>.mus small{display:none}}</style>
+<style>#list details .mus{max-width:240px;margin:10px 0}</style>
+<style>#guide.full .cols:has(.card:nth-child(7)){grid-template-columns:minmax(260px,1fr) 3fr}
+#guide.full .cols:has(.card:nth-child(7)) .muswrap{display:none}
+#guide.full .media.many:has(.card:nth-child(7)){grid-template-columns:repeat(4,1fr)}
+#guide.full .media.many:has(.card:nth-child(7)) small{font-size:.75rem;line-height:1.25}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil" filterUnits="userSpaceOnUse" x="-20" y="-20" width="300" height="140"><feTurbulence baseFrequency=".8" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0"/></filter></svg>
+<main>
+<header><h1>מאמן כושר אישי</h1><p>תוכנית אימון ביתית, צעד אחר צעד. טכניקה נכונה קודמת לכמות.</p><div id="tiles"></div></header>
+<aside>
+<section>
+<h2>ההגדרות שלי</h2>
+<label>רמה<select id="level"><option value="0">מתחיל</option><option value="1">בינוני</option><option value="2">מתקדם</option></select></label>
+<label>מטרה<select id="goal"><option value="s">חיזוק</option><option value="c">סיבולת</option><option value="m">שילוב</option><option value="abs">בטן</option><option value="arm">זרועות וחזה</option><option value="back">גב (עדין)</option><option value="leg">רגליים</option></select></label>
+<label>ציוד<select id="gear"><option value="0">ללא ציוד</option><option value="1">משקולות יד</option></select></label>
+<label>אימונים בשבוע<select id="days"><option>2</option><option selected>3</option><option>4</option></select></label>
+</section>
+<section><h2>ההתקדמות שלי</h2><div id="stats"></div></section>
+<small>לפני תחילת תוכנית אימונים, ובמיוחד כשיש בעיה רפואית, יש להתייעץ עם רופא. בכאב או סחרחורת מפסיקים מיד.</small>
+</aside>
+<div>
+<div id="tabs"></div>
+<section><h2 id="title"></h2><small>לחיצה על שם התרגיל פותחת איור והסבר. באיור: מימין ההתחלה, משמאל הסיום.</small><p id="count" style="margin:8px 0 4px"></p><progress id="bar" value="0" aria-label="התקדמות באימון"></progress><ul id="list"></ul>
+<button class="main" id="done">סימון האימון כהושלם</button> <span id="msg" role="status"></span></section>
+<section><h2>כללי עבודה</h2><small>נושמים באופן רציף. מבצעים לאט ובשליטה. המאמץ צריך להיות בינוני, כך שנשארות עוד 2–3 חזרות בכוח. כאב חד או מתגבר: עוצרים. כשכל הסטים קלים לשבועיים ברצף, ובלי כאב, אפשר להעלות רמה.</small></section>
+<section><details><summary><b>תפריט לפני ואחרי אימון</b></summary>
+<p><b>לפני (שעה עד שעתיים):</b> פחמימה עם מעט חלבון. בוחרים אחד:<br>• פרוסת לחם מלא עם ביצה (פרווה)<br>• יוגורט עם בננה ושיבולת שועל (חלבי)<br>• פרי וחופן קטן של שקדים (פרווה)</p>
+<p><b>אחרי (בתוך כשעתיים):</b> ארוחה עם חלבון ופחמימה. בוחרים אחד:<br>• חזה עוף, אורז מלא וירקות (בשרי)<br>• דג או טונה, תפוח אדמה וסלט (פרווה)<br>• קוטג׳ או גבינה לבנה, לחם מלא וירקות (חלבי)<br>• חביתה משתי ביצים, לחם מלא וסלט (פרווה)</p>
+<p><b>במשך היום:</b> חלבון בכל ארוחה (ביצים, דגים, עוף, קטניות, מוצרי חלב), ירקות, ושתיית מים לפני האימון, במהלכו ואחריו.</p>
+<small>זו הכוונה כללית ולא תפריט אישי. מי שיש לו סוכרת, מחלת כליות, אלרגיה או הגבלה אחרת יתייעץ קודם עם רופא או דיאטן.</small></details></section>
+<section id="timer"><h2>טיימר אימון</h2>
+<div class="row"><button data-m="i">אינטרוולים</button><button data-m="30">מנוחה 30</button><button data-m="60">מנוחה 60</button><button data-m="90">מנוחה 90</button><button data-m="300">חימום 5 דק׳</button></div>
+<div class="row" id="cfg"><label>עבודה (שניות)<input id="w" type="number" min="5" max="600" value="30"></label><label>מנוחה (שניות)<input id="r" type="number" min="0" max="600" value="15"></label><label>סבבים<input id="n" type="number" min="1" max="30" value="6"></label></div>
+<p id="phase" role="status"></p><div id="ring"><div id="clock"></div></div><p id="info"></p>
+<div class="row"><button class="main" id="go">התחלה</button><button id="reset">איפוס</button><button id="skip">דילוג</button><button id="plus">עוד 15 שניות</button><button id="snd" aria-pressed="true">צליל</button></div></section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const EX={
+abs:[["הורדת עקבים בשכיבה","הורדת עקבים בשכיבה"],["יד ורגל נגדיות בשכיבה","יד ורגל נגדיות בשכיבה"],["פלאנק על הברכיים","פלאנק על הברכיים"],["ציפור כלב","ציפור כלב"],["גשר אגן","גשר אגן"]],arm:[["שכיבות סמיכה מול קיר","כפיפת מרפקים עם משקולות"],["לחיצת כפות ידיים","לחיצת כתפיים"],["סיבובי ידיים","תנופות ידיים עם משקולות"],["שכיבות סמיכה","לחיצת חזה עם משקולות"]],back:[["ציפור כלב","ציפור כלב"],["גשר אגן","גשר אגן"],["כיווץ שכמות","חתירה עם משקולת"],["יד ורגל נגדיות בשכיבה","יד ורגל נגדיות בשכיבה"],["פלאנק על הברכיים","פלאנק על הברכיים"]],leg:[["קימה מכיסא","קימה מכיסא"],["סקוואט","סקוואט עם משקולות"],["גשר אגן","גשר אגן"],["עליות על קצות האצבעות","עליות על קצות האצבעות"],["הליכה מהירה במקום","הליכה עם משקולות"]],
+
+s:[["שכיבות סמיכה","לחיצת חזה עם משקולות"],["סקוואט","סקוואט עם משקולות"],["גשר אגן","דדליפט רומני"],["סופרמן","חתירה עם משקולת"],["פלאנק","לחיצת כתפיים"]],
+c:[["הליכה מהירה במקום","הליכה עם משקולות"],["קפיצות פיסוק","תנופות ידיים עם משקולות"],["ברכיים גבוהות","צעדי מדרגה"],["מטפס הרים","מכרעים מתחלפים"],["ברפי","סקוואט ולחיצה"]]};
+const HOW={
+"ציפור כלב":"עומדים על כפות הידיים והברכיים, גב ישר. מושיטים יד אחת קדימה ואת הרגל הנגדית לאחור, מחזיקים 3 שניות ומחליפים. בלי לסובב את הגב.",
+"קימה מכיסא":"יושבים על קצה כיסא יציב, רגליים ברוחב הכתפיים. קמים בגב ישר ומתיישבים לאט.",
+"שכיבות סמיכה מול קיר":"עומדים מול קיר, כפות הידיים עליו בגובה הכתפיים. מכופפים מרפקים, מתקרבים לקיר בגוף ישר ודוחפים חזרה.",
+"כפיפת מרפקים עם משקולות":"עומדים זקוף, מרפקים צמודים לגוף. מרימים משקולות קלות לכתפיים ומורידים לאט, בלי להתנדנד.",
+"הורדת עקבים בשכיבה":"שוכבים על הגב, ברכיים מורמות וכפופות. מכווצים בעדינות את הבטן, נוגעים בעקב אחד ברצפה ומחזירים, לסירוגין. הגב התחתון לא מתרומם.",
+"שכיבות סמיכה":"כפות הידיים על הרצפה מעט רחבות מהכתפיים והגוף ישר. מורידים את החזה לכיוון הרצפה ודוחפים חזרה. לגרסה קלה מניחים ברכיים.",
+"לחיצת חזה עם משקולות":"שוכבים על הגב, ברכיים כפופות, משקולת בכל יד לצד החזה. דוחפים למעלה עד ליישור הידיים ומורידים לאט.",
+"סקוואט":"עומדים, רגליים ברוחב הכתפיים. מורידים את הגוף לאחור כמו בישיבה על כיסא, גב ישר ועקבים על הרצפה, וקמים.",
+"סקוואט עם משקולות":"כמו סקוואט רגיל, כשמחזיקים משקולת בכל יד לצידי הגוף.",
+"גשר אגן":"שוכבים על הגב, ברכיים כפופות. מרימים את המותניים עד לקו ישר מהכתפיים לברכיים, עוצרים רגע ומורידים.",
+"דדליפט רומני":"עומדים עם משקולות לפני הירכיים, ברכיים כפופות מעט. דוחפים את הגוף לאחור ומתכופפים בגב ישר, וחוזרים לעמידה.",
+"סופרמן":"שוכבים על הבטן, ידיים לפנים. מרימים מעט ידיים ורגליים יחד, מחזיקים שנייה ומורידים.",
+"חתירה עם משקולת":"נשענים ביד אחת על כיסא יציב, גב ישר. מושכים את המשקולת ביד השנייה לכיוון המותן ומורידים. מחליפים צד.",
+"פלאנק":"נשענים על האמות וקצות אצבעות הרגליים, גוף ישר. מחזיקים בלי להוריד את הגב וממשיכים לנשום.",
+"לחיצת כתפיים":"משקולות בגובה הכתפיים. דוחפים מעל הראש ומורידים לאט, בלי להקשית את הגב.",
+"הליכה מהירה במקום":"הולכים במקום בקצב מהיר ומניעים את הידיים.",
+"הליכה עם משקולות":"הולכים זקוף ובצעדים יציבים, משקולת בכל יד.",
+"קפיצות פיסוק":"קופצים תוך פיסוק הרגליים והרמת הידיים מעל הראש, וקופצים בחזרה.",
+"תנופות ידיים עם משקולות":"עם משקולות קלות, מניפים את הידיים לפנים עד גובה הכתפיים ומורידים בשליטה.",
+"ברכיים גבוהות":"רצים במקום ומרימים כל ברך עד גובה המותן.",
+"צעדי מדרגה":"עולים על מדרגה יציבה רגל אחר רגל ויורדים, עם משקולת בכל יד.",
+"מטפס הרים":"בתנוחת שכיבות סמיכה מקרבים ברך אחת לחזה ואז את השנייה, לסירוגין ובקצב.",
+"מכרעים מתחלפים":"צעד גדול קדימה, יורדים עד ששתי הברכיים כפופות, דוחפים חזרה ומחליפים רגל.",
+"ברפי":"יורדים לכריעה, ידיים לרצפה, שולחים רגליים לאחור, מחזירים אותן וקופצים למעלה.",
+"סקוואט ולחיצה":"יורדים לסקוואט עם משקולות בגובה הכתפיים, ובקימה דוחפים אותן מעל הראש."};
+const ST="50,16|M50 22V50L47 66L45 82M50 50L54 66L55 82M50 28L41 48M50 28L59 48",
+SQ="42,30|M43 36L36 58L58 62L54 82M41 42L60 44L70 42",
+PU="18,48|M24 52L58 66L88 80M28 54L28 68L28 82",PD="18,66|M24 69L58 74L88 80M30 71L42 66L30 82",
+LY="14,74|M20 76H52L66 58L72 82",
+HK="30,38|M36 42L64 52M36 42V80M64 52V80H82";
+const P={
+"שכיבות סמיכה":[PU,PD],
+"לחיצת חזה עם משקולות":[LY+"M28 76L36 70L32 60|32,60",LY+"M28 76L30 62V44|30,44"],
+"סקוואט":[ST,SQ],
+"סקוואט עם משקולות":[ST+"|41,50 59,50",SQ.replace("L60 44L70 42","L44 56L44 66")+"|44,66"],
+"גשר אגן":[LY+"M26 76L44 81","14,74|M20 76L50 58L68 56L72 82M26 77L44 81"],
+"דדליפט רומני":[ST+"|41,50 59,50","68,36|M62 40L40 48L46 64L44 82M60 41L61 66|61,68"],
+"סופרמן":["18,72|M24 76H60L90 80M28 76L6 80","18,62|M24 68L52 78L88 62M28 68L6 58"],
+"חתירה עם משקולת":["24,32|M30 36L60 46L54 62L58 82M36 38L36 62M44 41V66M64 62H24M34 62V82|44,68","24,32|M30 36L60 46L54 62L58 82M36 38L36 62M44 41L58 36L50 50M64 62H24M34 62V82|50,52"],
+"פלאנק":["18,60|M24 63L56 70L88 80M28 64V80H14"],
+"לחיצת כתפיים":[ST.replace("L41 48","L38 38V26").replace("L59 48","L62 38V26")+"|38,25 62,25",ST.replace("L41 48","L53 14L55 1").replace("L59 48","L46 14L44 1")+"|55,1 44,1"],
+"הליכה מהירה במקום":[ST,"50,16|M50 22V50V82M50 50L66 56L62 72M50 28L62 40L68 32M50 28L40 46"],
+"הליכה עם משקולות":["50,16|M50 22V50L36 80M50 50L64 80M50 28V52|50,54","50,16|M50 22V50L48 82M50 50L58 66L52 80M50 28V52|50,54"],
+"קפיצות פיסוק":[ST,"50,18|M50 24V50L30 80M50 50L70 80M50 30L58 18L62 4M50 30L42 18L38 4"],
+"תנופות ידיים עם משקולות":[ST+"|41,50 59,50",ST.replace("M50 28L41 48M50 28L59 48","M50 28L74 30M50 28L72 36")+"|76,30 74,37"],
+"ברכיים גבוהות":[ST,"50,16|M50 22V50V82M50 50H68V68M50 28L62 40L68 30M50 28L38 42"],
+"צעדי מדרגה":["40,16|M40 22V50L36 82M40 50L58 56V68M40 28V50M52 68H80V82|40,52","60,4|M60 10V38L56 68M60 38L66 68M60 16V38M52 68H80V82|60,40"],
+"מטפס הרים":[PU,"18,48|M24 52L58 66L88 80M58 66L40 70L50 80M28 54V82"],
+"מכרעים מתחלפים":[ST,"50,28|M50 34V60L70 62V82M50 60L40 80L24 80M50 40L44 58M50 40L58 58"],
+"ברפי":[PU,"50,14|M50 20V46L46 66L50 74M50 46L58 64L54 76M50 26L55 13L58 0M50 26L45 13L42 0"],
+"סקוואט ולחיצה":[SQ.replace("M41 42L60 44L70 42","M41 42L52 46L50 32")+"|50,30",ST.replace("L41 48","L53 14L55 1").replace("L59 48","L46 14L44 1")+"|55,1 44,1"],
+"ציפור כלב":[HK,HK+"M36 42L8 36M64 52L94 46"],
+"קימה מכיסא":["40,28|M40 34V58H60V82M40 40H62M30 34V82M30 62H46V82",ST+"M26 34V82M26 62H40V82"],
+"שכיבות סמיכה מול קיר":["38,20|M41 26L52 52L62 82M43 30L58 34L76 30M78 4V82","52,22|M55 28L60 54L62 82M57 32L60 46L76 32M78 4V82"],
+"כפיפת מרפקים עם משקולות":[ST+"|41,50 59,50",ST.replace("L41 48","L43 42L36 30").replace("L59 48","L57 42L64 30")+"|36,29 64,29"],
+"הורדת עקבים בשכיבה":["14,74|M20 76H52V54H72M24 76L42 80","14,74|M20 76H52L64 62L78 80M24 76L42 80"]};
+const PROPS=["M78 4V82","M52 68H80V82","M64 62H24M34 62V82","M30 34V82M30 62H46V82","M26 34V82M26 62H40V82"];
+function pts(sub){let x=0,y=0;return sub.match(/[MLHV][^MLHV]*/g).map(c=>{const v=c.slice(1).trim().split(/[ ,]+/).map(Number);if(c[0]=="H")x=v[0];else if(c[0]=="V")y=v[0];else[x,y]=v;return[x,y]})}
+function body(a,R){const L=a.slice(1).map((q,i)=>Math.hypot(q[0]-a[i][0],q[1]-a[i][1])),T=L.reduce((x,y)=>x+y,0)||1;let out="",acc=0;
+L.forEach((l,i)=>{const n=Math.ceil(l/.6)||1;for(let k=0;k<=n;k++){const f=k/n,t=(acc+l*f)/T*(R.length-1),j=Math.min(R.length-2,Math.floor(t)),r=R[j]+(R[j+1]-R[j])*(t-j);
+out+=`<circle cx="${(a[i][0]+(a[i+1][0]-a[i][0])*f).toFixed(1)}" cy="${(a[i][1]+(a[i+1][1]-a[i][1])*f).toFixed(1)}" r="${r.toFixed(2)}"/>`}acc+=l});return out}
+const ink=sh=>`<g fill="#fff" stroke="#111" stroke-width="1.5">${sh}</g><g fill="#fff" stroke="none">${sh}</g>`;
+const LEG=[4.6,4.1,2.7,3.1,2.1,1.6],ARM=[3,2.6,1.9,2.2,1.3],TRUNK=[2.6,6.4,6,4.6,5];
+const tip=q=>{const[u,v]=q[q.length-2],[x,y]=q[q.length-1];return`translate(${x} ${y}) rotate(${Math.atan2(y-v,x-u)*180/Math.PI})`};
+const hand=q=>`<path transform="${tip(q)}" d="M-.5-1.3C2-2 3.500-2.200 5-1.200Q6 0 4.800 .3L3.200 0Q4.500 1.800 2.800 2L-.5 1.300" fill="#fff" stroke="#111" stroke-width=".7"/>`;
+function pose(d,x){let[h,path,w]=d.split("|"),props="";const[a,b]=h.split(",").map(Number);
+PROPS.forEach(q=>{if(path.includes(q)){path=path.replace(q,"");props+=`<path d="${q}" stroke="#999" stroke-width="2"/>`}});
+const subs=path.match(/M[^M]*/g).map(pts),[neck,hip,...rest]=subs[0];let legs=rest.length?[[hip,...rest]]:[],arms=[];
+subs.slice(1).forEach(q=>(Math.hypot(q[0][0]-hip[0],q[0][1]-hip[1])<2?legs:arms).push(q));
+const flip=a<hip[0]-3&&!h.startsWith("14,74"),ang=Math.atan2(b-neck[1],a-neck[0])*180/Math.PI+90;
+const shoe=q=>{const[fx,fy]=q[q.length-1];return `<path transform="translate(${fx} ${fy}) scale(${flip?-1:1} 1)" d="M-2-1.500Q0-2.500 1.800-1C3.500 .5 7 .5 8 2.200Q8.500 3.500 7 3.500H-1.500Q-3 2-2-1.500Z" fill="#fff" stroke="#111" stroke-width=".75"/>`};
+const leg=q=>ink(body(q,LEG))+shoe(q),arm=q=>ink(body(q,ARM))+hand(q);
+const up=q=>q[q.length-1][1]<b;
+const head=`<g transform="translate(${a} ${b}) rotate(${ang}) scale(${flip?-1:1} 1)"><path d="M-2 4V9H2V4Z" fill="#fff" stroke="#111" stroke-width=".75"/><ellipse rx="5.6" ry="6.8" fill="#fff" stroke="#111" stroke-width=".75"/></g>`;
+return `<g transform="translate(${x} 4)"><path d="M2 87H96" stroke="#111" stroke-width=".8"/>${props}
+${arms.slice(1).map(arm).join("")}${legs.slice(1).map(leg).join("")}${legs.slice(0,1).map(leg).join("")}${ink(body([neck,hip],TRUNK))}
+${arms.slice(0,1).filter(up).map(arm).join("")}${head}${arms.slice(0,1).filter(q=>!up(q)).map(arm).join("")}
+${w?w.split(" ").map(q=>{const[m,n]=q.split(",");return `<circle cx="${m}" cy="${n}" r="4" fill="#666" stroke="#111" stroke-width=".8"/><circle cx="${m}" cy="${n}" r="1.200" fill="#fff" stroke="none"/>`}).join(""):""}</g>`}
+function parts(d){let[h,path,w]=d.split("|"),props="";PROPS.forEach(q=>{if(path.includes(q)){path=path.replace(q,"");props+=q}});
+const subs=path.match(/M[^M]*/g).map(pts),[neck,hip,...rest]=subs[0],legs=rest.length?[[hip,...rest]]:[],arms=[];
+subs.slice(1).forEach(q=>(Math.hypot(q[0][0]-hip[0],q[0][1]-hip[1])<2?legs:arms).push(q));
+return{h:h.split(",").map(Number),t:[neck,hip],legs,arms,w:w?w.split(" ").map(q=>q.split(",").map(Number)):[],props}}
+function fit(q,n){q=q.slice();while(q.length<n){let k=1,m=-1;for(let i=1;i<q.length;i++){const l=Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);if(l>m){m=l;k=i}}q.splice(k,0,[(q[k][0]+q[k-1][0])/2,(q[k][1]+q[k-1][1])/2])}return q}
+function mix(a,b,t){const A=parts(a),B=parts(b),pt=(x,y)=>x.map((v,i)=>+(v+(y[i]-v)*t).toFixed(1));
+const line=(x,y)=>{const n=Math.max(x.length,y.length),u=fit(x,n),v=fit(y,n);return"M"+u.map((q,i)=>pt(q,v[i]).join(" ")).join("L")};
+const group=(x,y)=>Array.from({length:Math.max(x.length,y.length)},(_,i)=>line(x[i]||x[0]||y[i],y[i]||y[0]||x[i])).join("");
+const w=A.w.length&&A.w.length==B.w.length?A.w.map((q,i)=>pt(q,B.w[i]).join(",")).join(" "):"";
+return pt(A.h,B.h).join(",")+"|"+line(A.t,B.t)+group(A.legs,B.legs)+group(A.arms,B.arms)+A.props+"|"+w}
+let lastFrame=0;
+function animate(now){requestAnimationFrame(animate);if(now-lastFrame<50)return;lastFrame=now;const t=(1-Math.cos(now/3600*2*Math.PI))/2;
+document.querySelectorAll("g[data-anim]").forEach(el=>{if(!el.closest("details:not([open])")&&el.closest("svg").getBoundingClientRect().width>0){const f=P[el.dataset.anim];el.innerHTML=pose(mix(f[0],f[1],t),0)}})}
+function fig(n){const f=P[n];if(!f)return"";const two=f[1];
+const move=two?`<svg class="fig move" viewBox="-6 -4 112 102" role="img" aria-label="הנפשה: ${n}"><g data-anim="${n}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${pose(f[0],0)}</g></svg>`:"";
+return move+`<svg class="fig" viewBox="-6 -4 ${two?242:112} 102" role="img" aria-label="איור: ${n}"><g filter="url(#pencil)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${two?pose(f[0],128)+'<path d="M122 46H106M112 40L106 46L112 52"/>'+pose(f[1],0):pose(f[0],0)}</g></svg>`}
+Object.assign(P,{
+"סיבובי ידיים":[ST.replace("L41 48","L32 28L16 28").replace("L59 48","L68 28L84 28"),ST.replace("L41 48","L53 14L55 1").replace("L59 48","L46 14L44 1")],
+"כפיפות ברכיים קלות":[ST,"47,22|M48 28L44 54L56 68L52 82M48 34L62 46L72 46"],
+"מתיחת שוק מול קיר":["52,22|M55 28L52 52L62 66V82M52 52L36 82M55 30L66 40L76 32M78 4V82"],
+"מתיחת גב, ברך לחזה":["14,74|M20 76H52L40 60L56 62M52 76L88 80M26 76L32 62L42 60"],
+"מתיחת חזה":["54,16|M52 22L50 50L46 82M50 50L56 82M52 28L40 40L28 46"],
+"מתיחת כתף":[ST.replace("M50 28L41 48M50 28L59 48","M50 28L38 30L24 28M50 28L60 42L40 30")]});
+const WARM=["הטיות צוואר","סנטר לאחור","כפות ידיים","אמות","הרמת עקבים","עקב לעכוז","קרסוליים"],NOTE={};
+const many=a=>a.map(n=>`<small><b>${n}</b>${NOTE[n]?" · "+NOTE[n]:""}</small>${fig(n)}`).join("");
+let st={log:[],cfg:{}},day=0;
+try{st=JSON.parse(localStorage.getItem("coach"))||st}catch(e){}
+const save=()=>{try{localStorage.setItem("coach",JSON.stringify(st))}catch(e){}};
+Object.assign(HOW,{
+"יד ורגל נגדיות בשכיבה":"שוכבים על הגב, ברכיים מורמות וכפופות וידיים מושטות כלפי מעלה. מורידים לאט יד אחת ואת הרגל הנגדית, בלי שהגב התחתון יתרומם, ומחליפים. אם קשה, מזיזים רק רגל.",
+"פלאנק על הברכיים":"נשענים על האמות והברכיים, גוף ישר מהכתפיים לברכיים. מחזיקים ונושמים.",
+"כיווץ שכמות":"עומדים זקוף, מושכים מרפקים לאחור ומקרבים את השכמות. מחזיקים 3 שניות ומרפים.",
+"לחיצת כפות ידיים":"מצמידים את כפות הידיים מול החזה, לוחצים זו אל זו ומחזיקים בלי לעצור את הנשימה.",
+"סיבובי ידיים":"ידיים פשוטות לצדדים, מסובבים בעיגולים קטנים לשני הכיוונים.",
+"עליות על קצות האצבעות":"עומדים ואוחזים במשענת כיסא יציב. עולים על קצות האצבעות ויורדים לאט."});
+Object.assign(P,{
+"יד ורגל נגדיות בשכיבה":["14,74|M20 76H52V56H72M24 76V52","14,74|M20 76H52L86 70M24 76L6 66M52 76V56H72M24 76V52"],
+"פלאנק על הברכיים":["18,60|M24 63L56 72L70 80L86 68M28 64V80H14"],
+"כיווץ שכמות":[ST.replace("M50 28L41 48M50 28L59 48","M50 28L60 40L72 34"),ST.replace("M50 28L41 48M50 28L59 48","M50 28L36 40L52 44")],
+"לחיצת כפות ידיים":[ST.replace("M50 28L41 48M50 28L59 48","M50 28L56 44L68 34")],
+"עליות על קצות האצבעות":[ST,"50,12|M50 18V46L47 62L46 78M50 46L54 62L55 78M50 24L43 36L46 48M50 24L57 36L58 47"]});
+if(st.cfg&&st.cfg.goal=="b")st.cfg.goal="back";
+const ids=["level","goal","gear","days"];
+ids.forEach(i=>{if(st.cfg[i]!=null)$(i).value=st.cfg[i];$(i).onchange=()=>{st.cfg[i]=$(i).value;day=0;save();draw()}});
+const NAMES={2:["יום ראשון","יום רביעי"],3:["יום ראשון","יום שלישי","יום חמישי"],4:["יום ראשון","יום שני","יום רביעי","יום חמישי"]};
+function draw(){
+const L=+$("level").value,g=$("goal").value,w=+$("gear").value,names=NAMES[$("days").value];
+$("tabs").innerHTML="";
+names.forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",i==day);b.onclick=()=>{day=i;draw()};$("tabs").append(b)});
+const pg=(st.plan||{})[names[day]]||g,type=pg=="m"?(day%2?"c":"s"):pg;
+$("title").textContent=({s:"אימון חיזוק",c:"אימון סיבולת",abs:"אימון בטן",arm:"אימון זרועות וחזה",back:"אימון גב",leg:"אימון רגליים"}[type])+", "+names[day];
+const sets=2+L;
+const items=EX[type].map((e,i)=>{const name=st.swap[e[w]]||e[w];const hold=/פלאנק|לחיצת כפות|סיבובי|ישיבה מול|לחיצת ברך|משיכת מגבת/.test(name);
+const amount=type=="c"?`${sets} סבבים של ${25+L*10} שניות`:hold?`${sets} סטים של ${20+L*15} שניות`:`${sets} סטים של ${8+L*3} חזרות`;
+return `<li><details><summary>${name}</summary>${fig(name)}<small>${HOW[name]}</small></details><b>${amount}</b></li>`});
+$("list").innerHTML="<li><details><summary>חימום</summary>"+many(["הליכה מהירה במקום","סיבובי ידיים","כפיפות ברכיים קלות",...WARM])+"</details><b>5 דקות</b></li>"+items.join("")+"<li><details><summary>מתיחות ושחרור</summary>"+many(["מתיחת שוק מול קיר","מתיחת גב, ברך לחזה","מתיחת חזה","מתיחת כתף"])+"<small>מותחים בעדינות רגליים, גב, חזה וכתפיים, כ-20 שניות לכל מתיחה, בלי כאב.</small></details><b>5 דקות</b></li>";
+$("list").querySelectorAll("li").forEach(li=>{const c=document.createElement("input");c.type="checkbox";c.setAttribute("aria-label","בוצע");c.onchange=()=>{li.classList.toggle("ok",c.checked);prog()};li.prepend(c)});prog();
+$("msg").textContent="";stats();}
+function prog(){const a=$("list").querySelectorAll("input"),n=$("list").querySelectorAll("input:checked").length;$("bar").max=a.length;$("bar").value=n;$("count").textContent=`בוצעו ${n} מתוך ${a.length}`}
+function stats(){
+const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-d.getDay());
+const week=st.log.filter(t=>t>=d.getTime()).length;
+$("stats").innerHTML=st.log.length?`<p>השבוע: <b>${week}</b> מתוך ${$("days").value}<br>בסך הכול: <b>${st.log.length}</b> אימונים</p>`:"<p>עדיין אין אימונים. האימון הראשון מחכה.</p>";}
+$("done").onclick=()=>{if(st.log.some(t=>new Date(t).toDateString()==new Date().toDateString())){$("msg").textContent="האימון של היום כבר סומן";return}st.log.push(Date.now());save();stats();$("msg").textContent="האימון סומן כהושלם"};
+let mode="i",q=[],k=0,left=0,total=1,end=0,run=false,sound=true,ac;
+const fmt=t=>[Math.floor(t/60),t%60].map(n=>String(n).padStart(2,"0")).join(":");
+const num=id=>Math.min(+$(id).max,Math.max(+$(id).min,Math.round(+$(id).value)||0));
+function beep(f,d){if(!sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+function show(){const x=q[k];$("clock").textContent=fmt(left);$("phase").textContent=x?x[0]:"הסתיים";$("ring").style.setProperty("--p",100*left/total);$("ring").style.setProperty("--c",x&&x[0]=="עבודה"?"var(--acc)":"var(--hot)");
+$("info").textContent=x?(x[2]?`סבב ${x[2]} מתוך ${num("n")} · `:"")+`נותרו בסך הכול ${fmt(left+q.slice(k+1).reduce((t,y)=>t+y[1],0))}`:"כל הכבוד";
+$("go").textContent=run?"השהיה":"התחלה"}
+function step(i){k=i;left=q[k]?q[k][1]:0;total=left||1;end=Date.now()+left*1000;if(!q[k])run=false;show()}
+function load(){run=false;q=[];if(mode=="i"){q.push(["התכוננות",5]);for(let i=1;i<=num("n");i++){q.push(["עבודה",num("w"),i]);if(i<num("n")&&num("r"))q.push(["מנוחה",num("r"),i])}}else q=[[mode=="300"?"חימום":"מנוחה",+mode]];
+$("cfg").hidden=mode!="i";document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==mode));step(0)}
+document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;load()});
+["w","r","n"].forEach(i=>$(i).onchange=()=>{$(i).value=num(i);load()});
+$("go").onclick=()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}if(!q[k])load();run=!run;end=Date.now()+left*1000;show()};
+$("reset").onclick=load;
+$("skip").onclick=()=>{if(q[k])step(k+1)};
+$("plus").onclick=()=>{if(!q[k])return;left+=15;total=Math.max(total,left);end+=15000;show()};
+$("snd").onclick=()=>{sound=!sound;$("snd").setAttribute("aria-pressed",sound)};
+setInterval(()=>{if(!run)return;const t=Math.max(0,Math.ceil((end-Date.now())/1000));if(t==left)return;left=t;if(!left){beep(880,.5);step(k+1)}else{if(left<=3)beep(520,.12);show()}},200);
+load();
+st.perf=st.perf||{};st.swap=st.swap||{};
+const GR=[["שכיבות סמיכה","שכיבות סמיכה מול קיר","לחיצת חזה עם משקולות"],["סקוואט","קימה מכיסא","סקוואט עם משקולות"],["גשר אגן","קימה מכיסא"],["דדליפט רומני","גשר אגן","ציפור כלב"],["סופרמן","ציפור כלב","חתירה עם משקולת"],["פלאנק","הורדת עקבים בשכיבה","ציפור כלב"],["לחיצת כתפיים","כפיפת מרפקים עם משקולות"],["הליכה מהירה במקום","ברכיים גבוהות","קפיצות פיסוק","מטפס הרים","מכרעים מתחלפים","ברפי"],["הליכה עם משקולות","צעדי מדרגה","תנופות ידיים עם משקולות","סקוואט ולחיצה"],["כפיפת מרפקים עם משקולות","שכיבות סמיכה מול קיר"]];
+const WT=n=>/משקול|דדליפט|לחיצת כתפיים|לחיצה|צעדי/.test(n);
+const lastPerf=n=>{const x=(st.perf[n]||[]).slice(-1)[0];return x?`פעם קודמת (${new Date(x.t).toLocaleDateString("he-IL")}): ${x.r} חזרות${x.w?`, ${x.w} ק״ג`:""}`:""};
+const dlg=document.createElement("dialog");dlg.id="guide";document.body.append(dlg);
+const go=document.createElement("button");go.className="main";go.textContent="התחלת אימון מודרך";$("count").before(go);
+const cal=document.createElement("section");$("stats").parentElement.after(cal);
+let month=new Date();month.setDate(1);
+function calendar(){const y=month.getFullYear(),m=month.getMonth(),done=new Set(st.log.map(t=>new Date(t).toDateString()));
+let h=[..."אבגדהוש"].map(d=>`<small>${d}</small>`).join("")+"<span></span>".repeat(new Date(y,m,1).getDay());
+for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const k=new Date(y,m,d).toDateString();h+=`<span class="${done.has(k)?"hit":""}${k==new Date().toDateString()?" now":""}"${done.has(k)?' title="התאמנת"':""}>${d}</span>`}
+cal.innerHTML=`<div class="row"><button aria-label="החודש הקודם">›</button><b>${month.toLocaleDateString("he-IL",{month:"long",year:"numeric"})}</b><button aria-label="החודש הבא">‹</button></div><div class="cal">${h}</div>`;
+cal.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{month.setMonth(m+(i?1:-1));calendar()})}
+const baseStats=stats;stats=()=>{baseStats();calendar()};
+let steps=[];
+const baseDraw=draw;draw=()=>{baseDraw();const gear=+$("gear").value;
+steps=[...$("list").children].map(li=>{const d=li.querySelector("details"),c=d.cloneNode(true),name=c.querySelector("summary").textContent;c.querySelector("summary").remove();return{li,name,html:c.innerHTML,amount:li.querySelector(":scope>b").textContent}});
+steps.forEach(x=>{const orig=Object.keys(st.swap).find(k=>st.swap[k]==x.name)||x.name,g=GR.find(a=>a.includes(orig));if(!g)return;
+const opts=[orig,...g.filter(n=>n!=orig&&(gear||!WT(n)))];if(opts.length<2)return;
+const b=document.createElement("button"),note=document.createElement("small");b.textContent="החלפת תרגיל";
+b.onclick=()=>{const nx=opts[(opts.indexOf(x.name)+1)%opts.length];if(nx==orig)delete st.swap[orig];else st.swap[orig]=nx;save();draw();const li=[...$("list").children].find(l=>l.querySelector("summary").textContent==nx);if(li)li.querySelector("details").open=true};
+note.textContent=lastPerf(x.name);x.li.querySelector("details").append(note,b)})};
+let i=0,set=1,tick=0;
+function gcount(sec,label,after){clearInterval(tick);dlg.querySelector("#skiprest")?.remove();
+if(label=="מנוחה"){const k=document.createElement("button");k.id="skiprest";k.textContent="דילוג על המנוחה";k.onclick=()=>{clearInterval(tick);dlg.querySelector("#gc").textContent="";k.remove()};dlg.querySelector("#gc").after(k)}const end=Date.now()+sec*1000,el=dlg.querySelector("#gc");
+const f=()=>{const t=Math.max(0,Math.ceil((end-Date.now())/1000));el.textContent=`${label} ${fmt(t)}`;if(!t){clearInterval(tick);el.textContent="";dlg.querySelector("#skiprest")?.remove();beep(880,.5);after()}};tick=setInterval(f,200);f()}
+function gstep(){clearInterval(tick);const x=steps[i];
+if(!x){dlg.innerHTML='<h2>כל הכבוד, האימון הושלם</h2><button class="main">סגירה</button>';$("done").click();dlg.querySelector("button").onclick=()=>dlg.close();return}
+const sm=x.amount.match(/^(\d+) (?:סטים|סבבים)/),sets=sm?+sm[1]:1,sec=(x.amount.match(/(\d+) שניות/)||[])[1],last=set>=sets;
+dlg.innerHTML=`<small>תרגיל ${i+1} מתוך ${steps.length}</small><h2>${x.name}</h2><p><b>${x.amount}</b>${sm?` · סט ${set} מתוך ${sets}`:""}</p>${x.html}
+${sm?`<p><small>${lastPerf(x.name)}</small></p><div class="row"><label>חזרות <input id="gr" type="number" min="0"></label><label>משקל בק״ג <input id="gw" type="number" min="0" step="0.5"></label></div>`:""}
+<p id="gc" role="status"></p><div class="row"><button class="main" id="ga">${sec?"התחלת מדידה":"סיימתי"}</button><button id="gs">דילוג</button><button id="gx">סגירה</button></div>`;
+const advance=()=>{const r=dlg.querySelector("#gr"),w=dlg.querySelector("#gw");if(r&&+r.value>0){(st.perf[x.name]=st.perf[x.name]||[]).push({t:Date.now(),r:+r.value,w:+w.value||0});save()}
+if(last){const c=x.li.querySelector("input");if(!c.checked)c.click();i++;set=1;gstep()}else{set++;gstep();gcount(st.rest||60,"מנוחה",()=>{})}};
+let timed=!!sec;
+dlg.querySelector("#ga").onclick=e=>{try{ac=ac||new AudioContext();ac.resume()}catch(_){}if(timed){timed=false;gcount(+sec,"עבודה",()=>e.target.textContent="סיימתי")}else advance()};
+dlg.querySelector("#gs").onclick=()=>{i++;set=1;gstep()};dlg.querySelector("#gx").onclick=()=>dlg.close()}
+dlg.onclose=()=>clearInterval(tick);
+go.onclick=()=>{i=0;set=1;dlg.showModal();gstep()};
+const tileStats=stats;stats=()=>{tileStats();const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-d.getDay());const m=new Date();
+$("tiles").innerHTML=[[st.log.filter(t=>t>=d.getTime()).length+" / "+$("days").value,"אימונים השבוע"],[st.log.filter(t=>new Date(t).getMonth()==m.getMonth()&&new Date(t).getFullYear()==m.getFullYear()).length,"אימונים החודש"],[st.log.length,"אימונים בסך הכול"]].map(x=>`<div><b dir="ltr">${x[0]}</b>${x[1]}</div>`).join("")};
+const planBox=document.createElement("section"),restBox=document.createElement("label"),graphBox=document.createElement("section");
+restBox.innerHTML='מנוחה בין סטים<select id="restsel">'+[30,45,60,90,120].map(v=>`<option value="${v}">${v} שניות</option>`).join("")+'</select>';
+$("days").closest("section").append(restBox);$("restsel").value=st.rest||60;$("restsel").onchange=()=>{st.rest=+$("restsel").value;save()};
+$("days").closest("section").after(planBox);$("timer").before(graphBox);
+st.plan=st.plan||{};
+function plan(){const opts=[["","לפי המטרה הכללית"],...[...$("goal").options].map(o=>[o.value,o.textContent])];
+planBox.innerHTML="<h2>תוכנית שבועית</h2>"+NAMES[$("days").value].map(n=>`<label>${n}<select data-day="${n}">${opts.map(([v,t])=>`<option value="${v}"${(st.plan[n]||"")==v?" selected":""}>${t}</option>`).join("")}</select></label>`).join("");
+planBox.querySelectorAll("select").forEach(x=>x.onchange=()=>{st.plan[x.dataset.day]=x.value;day=NAMES[$("days").value].indexOf(x.dataset.day);save();draw()})}
+let pick="";
+function graph(){const keys=Object.keys(st.perf);graphBox.innerHTML="<h2>גרף התקדמות</h2>";
+if(!keys.length){graphBox.innerHTML+="<small>רשום חזרות ומשקל באימון המודרך, והגרף יופיע כאן.</small>";return}
+if(!keys.includes(pick))pick=keys[0];
+const sel=document.createElement("select");sel.setAttribute("aria-label","תרגיל");keys.forEach(k=>sel.add(new Option(k,k,false,k==pick)));sel.onchange=()=>{pick=sel.value;graph()};graphBox.append(sel);
+const days={};st.perf[pick].forEach(x=>{const k=new Date(x.t).toDateString(),o=days[k]||(days[k]={t:x.t,r:0,w:0});o.r=Math.max(o.r,x.r);o.w=Math.max(o.w,x.w)});
+const d=Object.values(days).slice(-12),date=t=>new Date(t).toLocaleDateString("he-IL",{day:"numeric",month:"numeric"});
+[["r","חזרות (השיא ביום)"],["w","משקל בק״ג (השיא ביום)"]].forEach(([key,title])=>{const max=Math.max(...d.map(x=>x[key]));if(!max)return;
+const X=i=>d.length>1?30+i*540/(d.length-1):300,Y=v=>125-v/max*100;
+graphBox.insertAdjacentHTML("beforeend",`<p><b>${title}</b></p><svg viewBox="0 0 600 150" style="width:100%;direction:ltr" role="img" aria-label="${title}"><path d="M20 125H580" stroke="var(--line)" fill="none"/><polyline points="${d.map((x,i)=>X(i)+","+Y(x[key])).join(" ")}" fill="none" stroke="var(--acc)" stroke-width="3"/>${d.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x[key])}" r="5" fill="var(--hot)"/><g fill="var(--ink)" font-size="13" text-anchor="middle"><text x="${X(i)}" y="${Y(x[key])-9}">${x[key]}</text><text x="${X(i)}" y="143">${date(x.t)}</text></g>`).join("")}</svg>`)})}
+const planStats=stats;stats=()=>{planStats();graph()};
+dlg.addEventListener("close",graph);$("days").addEventListener("change",plan);plan();
+let startedAt=0;
+const baseStep=gstep;gstep=()=>{if(!startedAt)startedAt=Date.now();baseStep();dlg.scrollTop=0;const ga=dlg.querySelector("#ga");
+if(!ga){const min=Math.max(1,Math.round((Date.now()-startedAt)/60000));dlg.querySelector("h2").insertAdjacentHTML("afterend",`<div class="sum"><div><b>${min}</b>דקות</div><div><b>${steps.length}</b>תרגילים</div><div><b>${st.log.length}</b>אימונים בסך הכול</div></div>`);return}
+const x=steps[i],n=+(x.amount.match(/^(\d+) (?:סטים|סבבים)/)||[0,1])[1],nx=steps[i+1];
+dlg.insertAdjacentHTML("afterbegin",`<progress max="${steps.length}" value="${i}" aria-label="התקדמות"></progress>`);
+dlg.querySelector("h2").insertAdjacentHTML("afterend",`<div class="dots">${n>1?Array.from({length:n},(_,k)=>`<i class="${k<set-1?"done":k==set-1?"cur":""}"></i>`).join(""):""}</div>`);
+dlg.querySelector(".dots").after(dlg.querySelector("#gc"));ga.parentElement.classList.add("bar");
+ga.parentElement.insertAdjacentHTML("beforebegin",`<small class="next">${nx?"הבא בתור: "+nx.name:"זה התרגיל האחרון"}</small>`)};
+gcount=(sec,label,after)=>{clearInterval(tick);dlg.querySelector("#ctrl")?.remove();const el=dlg.querySelector("#gc");
+let total=sec,left=sec,end=Date.now()+sec*1000,paused=false;
+const c=document.createElement("div");c.id="ctrl";c.className="row";c.innerHTML=`<button>השהיה</button><button>עוד 15 שניות</button>${label=="מנוחה"?'<button id="skiprest">דילוג על המנוחה</button>':""}`;el.after(c);
+const stop=()=>{clearInterval(tick);el.className="";el.textContent="";c.remove()};
+const show=()=>{el.className="ring";el.style.setProperty("--p",100*left/total);el.innerHTML=`<span><small>${label}</small>${fmt(left)}</span>`};
+const[pa,plus,skip]=c.children;
+pa.onclick=()=>{paused=!paused;end=Date.now()+left*1000;pa.textContent=paused?"המשך":"השהיה"};
+plus.onclick=()=>{left+=15;total=Math.max(total,left);end+=15000;show()};if(skip)skip.onclick=stop;
+tick=setInterval(()=>{if(paused)return;const t=Math.max(0,Math.ceil((end-Date.now())/1000));if(t==left)return;left=t;if(!left){stop();beep(880,.5);after()}else{if(left<=3)beep(520,.12);show()}},200);show()};
+dlg.addEventListener("close",()=>startedAt=0);
+st.pain=st.pain||[];let session=null;
+const painSel=(id,text,val)=>`<label class="pain">${text}<select id="${id}"><option value="">בחר</option>${Array.from({length:11},(_,k)=>`<option${val===k?" selected":""}>${k}</option>`).join("")}</select></label><p class="warn" role="status"></p>`;
+const proStep=gstep;gstep=()=>{if(!session||!dlg.querySelector("#ga")){if(!session)session={t:Date.now(),b:null,a:null}}proStep();
+const warn=m=>dlg.querySelector(".warn").textContent=m,ga=dlg.querySelector("#ga");
+if(!ga){dlg.querySelector(".sum").insertAdjacentHTML("afterend",painSel("pa","כאב גב אחרי האימון (0 עד 10)",session.a));
+dlg.querySelector("#pa").onchange=e=>{session.a=e.target.value===""?null:+e.target.value;if(!st.pain.includes(session))st.pain.push(session);save();warn(session.a!=null&&session.b!=null&&session.a>session.b?"הכאב עלה. אל תתאמן שוב לפני שתתייעץ עם רופא או פיזיותרפיסט.":"נשמר")};return}
+const bar=ga.parentElement,prev=document.createElement("button"),full=document.createElement("button");
+prev.textContent="הקודם";prev.disabled=i==0;prev.onclick=()=>{i--;set=1;gstep()};
+full.textContent=dlg.classList.contains("full")?"יציאה ממסך מלא":"מסך מלא";full.onclick=()=>{const on=dlg.classList.toggle("full");full.textContent=on?"יציאה ממסך מלא":"מסך מלא"};
+ga.after(prev);bar.append(full);
+dlg.querySelector("progress").insertAdjacentHTML("afterend",'<div id="elapsed"></div>');elapsed();
+if(i==0&&set==1){dlg.querySelector("h2").insertAdjacentHTML("beforebegin",painSel("pb","כאב גב לפני האימון (0 עד 10)",session.b));
+dlg.querySelector("#pb").onchange=e=>{session.b=e.target.value===""?null:+e.target.value;warn(session.b>=7?"כאב חזק: עדיף לא להתאמן היום ולפנות לרופא.":"")}}
+bar.insertAdjacentHTML("beforeend",'<small class="keys">מקשים: רווח לסיום סט, N לדילוג, P לקודם</small>')};
+function elapsed(){const el=dlg.querySelector("#elapsed");if(el&&session)el.textContent="זמן אימון "+fmt(Math.floor((Date.now()-session.t)/1000))}
+setInterval(()=>{if(dlg.open)elapsed()},1000);
+dlg.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName)&&e.code=="Space")return;if(/INPUT|SELECT/.test(e.target.tagName))return;
+const id=e.code=="Space"?"#ga":e.code=="KeyN"?"#gs":null,b=id?dlg.querySelector(id):e.code=="KeyP"?[...dlg.querySelectorAll("button")].find(x=>x.textContent=="הקודם"):null;if(b){e.preventDefault();b.click()}});
+dlg.addEventListener("close",()=>{session=null;dlg.classList.remove("full")});
+const fitStep=gstep;gstep=()=>{fitStep();const bar=dlg.querySelector(".bar");if(!bar)return;
+const cols=document.createElement("div"),info=document.createElement("div"),media=document.createElement("div");cols.className="cols";info.className="info";media.className="media";cols.append(info,media);
+const first=dlg.querySelector(":scope>small");let card=null;
+[...dlg.children].forEach(n=>{if(n==bar||n.tagName=="PROGRESS")return;
+if(n.matches("svg.fig")||(n.tagName=="SMALL"&&n!=first&&!n.classList.contains("next"))){if(!card||(n.tagName=="SMALL"&&n.nextElementSibling?.matches?.("svg.fig"))){card=document.createElement("div");card.className="card";media.append(card)}card.append(n)}else info.append(n)});
+if(media.children.length>1)media.classList.add("many");bar.before(cols)};
+const fullScreen=on=>{try{on?document.documentElement.requestFullscreen?.().catch(()=>{}):document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}};
+dlg.addEventListener("click",e=>{if(/מסך מלא/.test(e.target.textContent)&&e.target.tagName=="BUTTON")fullScreen(dlg.classList.contains("full"))});
+dlg.addEventListener("close",()=>fullScreen(false));
+const warmStep=gstep;gstep=()=>{warmStep();if(!dlg.querySelector("#ga")||!["חימום","מתיחות ושחרור"].includes(steps[i].name))return;const stretch=steps[i].name!="חימום",label=stretch?"מתיחות":"חימום";
+const w=document.createElement("button");w.id="warm";w.textContent="התחלת טיימר 5 דקות";dlg.querySelector("#gc").after(w);
+w.onclick=()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}w.hidden=true;gcount(300,label,()=>{dlg.querySelector("#gc").textContent=stretch?"המתיחות הסתיימו":"החימום הסתיים"})}};
+const LG="50,16|M50 22V50L47 66L45 82M50 50L54 66L55 82",LIE="14,74|M20 76H52",AR="M50 28L41 48M50 28L59 48",BD=LG.replace("50,16|","");
+const NEW=[
+["שכיבות סמיכה על כיסא",0,"ידיים על מושב כיסא יציב שצמוד לקיר, גוף ישר. מכופפים מרפקים ודוחפים חזרה.","30,34|M35 38L62 56L84 82M38 41L40 52L40 60M24 60H48V82","34,44|M39 48L63 60L84 82M42 50L52 52L40 60M24 60H48V82"],
+["משיכת מגבת",6,"מחזיקים מגבת מול החזה ומושכים בעדינות לשני הצדדים. מחזיקים ונושמים.",LG+"M50 28L40 36L46 30M50 28L60 36L54 30",LG+"M50 28L36 32L30 30M50 28L64 32L70 30"],
+["הרמת ידיים לצדדים",6,"עומדים זקוף ומרימים ידיים לצדדים עד גובה הכתפיים, ומורידים לאט.",LG+AR,LG+"M50 28L30 30L14 30M50 28L70 30L86 30"],
+["אגרופים באוויר",6,"ברכיים רכות. שולחים יד אחת קדימה ואז את השנייה, בלי לסובב את הגב.",LG+"M50 28L42 42L58 34M50 28L44 44L60 36",LG+"M50 28L66 30L82 30M50 28L44 44L60 36"],
+["הרמת ברך בשכיבה",5,"שוכבים על הגב, ברכיים כפופות. מרימים ברך אחת לאט, מורידים ומחליפים.",LIE+"L66 58L72 82M52 76L66 58L72 82M24 76L44 81",LIE+"L66 58L72 82M52 76L50 54L66 60M24 76L44 81"],
+["לחיצת ברך כנגד יד",5,"שוכבים על הגב, מרימים ברך ולוחצים אותה בעדינות כנגד כף היד. מחזיקים ומחליפים.",LIE+"L66 58L72 82M52 76L66 58L72 82M24 76L44 81",LIE+"L66 58L72 82M52 76L42 56L58 58M24 76L42 58"],
+["פלאנק מול קיר",5,"נשענים עם האמות על קיר, רגליים מעט מאחור, גוף ישר. מחזיקים ונושמים.","58,24|M58 30L48 54L38 82M58 32L66 44L76 32M78 4V82"],
+["הטיית אגן בשכיבה",5,"שוכבים על הגב, ברכיים כפופות. מצמידים בעדינות את הגב התחתון לרצפה ומרפים.",LIE+"L66 58L72 82M24 76L44 81","14,74|M20 76L36 79L52 76L66 58L72 82M24 76L44 81"],
+["החלקת ידיים על הקיר",3,"עומדים מול קיר, אמות עליו. מחליקים למעלה ככל שנוח ומורידים.","52,18|M52 24V52L50 82M52 30L66 40L76 26M78 4V82","52,18|M52 24V52L50 82M52 30L68 20L76 4M78 4V82"],
+["הרמת ידיים בצורת W",3,"מרפקים כפופים לצדי הגוף. מושכים אותם לאחור ומקרבים את השכמות.",LG+"M50 28L40 38L44 24M50 28L60 38L56 24",LG+"M50 28L32 40L26 24M50 28L68 40L74 24"],
+["הרמת רגל לאחור",3,"אוחזים בכיסא יציב, גב ישר. מרימים רגל ישרה מעט לאחור בלי להקשית את הגב.","50,16|"+BD+"M50 28L62 42L72 46M72 46V82","50,16|M50 22V50L53 66L55 82M50 50L38 64L26 76M50 28L62 42L72 46M72 46V82"],
+["ישיבה מול קיר",1,"גב צמוד לקיר. מחליקים מעט למטה, רק עד כמה שנוח, ומחזיקים.","70,20|M70 26V54L58 68L56 82M70 30L58 44L60 56M78 4V82","70,32|M70 38V64L48 64V82M70 42L58 54L54 64M78 4V82"],
+["הרמת רגל לצד",2,"אוחזים בכיסא ומרימים רגל לצד, גוף זקוף. מורידים לאט ומחליפים.",LG+"M50 28L38 42L28 46M50 28L58 48M28 46V82","50,16|M50 22V50L53 66L55 82M50 50L66 62L80 72M50 28L38 42L28 46M50 28L58 48M28 46V82"],
+["כפיפת ברך בעמידה",2,"xxxxxx xxxxx xxxxxxx xxx xxxxxx xxxxx. xxxxxxx xxxxxxxx.",LG+"M50 28L62 42L72 46M72 46V82","50,16|M50 22V50L53 66L55 82M50 50L48 68L32 60M50 28L62 42L72 46M72 46V82"],
+["מכרע לאחור עם אחיזה",1,"אוחזים בכיסא. צעד קטן לאחור, יורדים רק עד כמה שנוח וחוזרים.",LG+"M50 28L62 42L72 46M72 46V82","50,26|M50 32V58L66 66L64 82M50 58L40 76L26 82M50 36L62 46L72 46M72 46V82"]];
+[[5,"יד ורגל נגדיות בשכיבה","פלאנק על הברכיים"],[6,"לחיצת כפות ידיים","סיבובי ידיים"],[3,"כיווץ שכמות"],[1,"עליות על קצות האצבעות"]].forEach(([g,...n])=>GR[g].push(...n));
+NEW.forEach(([n,g,how,...poses])=>{HOW[n]=how;P[n]=poses;GR[g].push(n)});
+PROPS.push("M24 60H48V82","M72 46V82","M28 46V82");
+const MN={C:"חזה",S:"כתפיים",A:"זרועות",B:"בטן",U:"גב עליון",L:"גב תחתון",G:"עכוז",Q:"ירך קדמית",H:"ירך אחורית",K:"שוקיים"};
+const MU={CSA:["שכיבות סמיכה","לחיצת חזה עם משקולות","שכיבות סמיכה מול קיר","שכיבות סמיכה על כיסא"],QG:["סקוואט","סקוואט עם משקולות","קימה מכיסא","מכרע לאחור עם אחיזה"],GHL:["גשר אגן","דדליפט רומני","הרמת רגל לאחור"],LGU:["סופרמן"],UA:["חתירה עם משקולת"],BS:["פלאנק","פלאנק על הברכיים","פלאנק מול קיר"],SA:["לחיצת כתפיים","תנופות ידיים עם משקולות"],QK:["הליכה מהירה במקום"],QKA:["הליכה עם משקולות"],QKS:["קפיצות פיסוק"],QBK:["ברכיים גבוהות"],QGK:["צעדי מדרגה"],BSQ:["מטפס הרים"],QGH:["מכרעים מתחלפים"],CQBS:["ברפי"],QGS:["סקוואט ולחיצה"],LGBU:["ציפור כלב"],A:["כפיפת מרפקים עם משקולות"],B:["הורדת עקבים בשכיבה","יד ורגל נגדיות בשכיבה","הרמת ברך בשכיבה","לחיצת ברך כנגד יד"],U:["כיווץ שכמות"],CA:["לחיצת כפות ידיים"],S:["סיבובי ידיים","הרמת ידיים לצדדים"],K:["עליות על קצות האצבעות"],US:["משיכת מגבת","הרמת ידיים בצורת W","החלקת ידיים על הקיר"],SAB:["אגרופים באוויר"],BL:["הטיית אגן בשכיבה"],Q:["ישיבה מול קיר"],GQ:["הרמת רגל לצד"],H:["כפיפת ברך בעמידה"],SQHK:["חימום"],KLCS:["מתיחות ושחרור"]};
+const keys=n=>Object.keys(MU).find(k=>MU[k].includes(n))||"";
+const E=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`,pair=(x,y,rx,ry)=>E(x,y,rx,ry)+E(80-x,y,rx,ry);
+const FRONT={C:pair(33,36,6.500,5),S:pair(23,32,4.500,5),A:pair(18,47,3.500,9),B:E(40,55,7,12),Q:pair(33,93,5.500,15),K:pair(32,127,4,11)};
+const BACK={S:pair(23,32,4.500,5),U:E(40,37,12,9),A:pair(18,47,3.500,9),L:E(40,57,8,8),G:pair(34,73,6,6),H:pair(33,96,5.500,13),K:pair(32,125,4.500,11)};
+const OUT=`<circle cx="40" cy="12" r="9"/><path d="M36 21V25Q22 25 19 32L13 60L11 76Q14 79 16 75L21 58L27 41L30 62L27 76L27 108L29 142L25 147H36L37 110L40 84L43 110L44 147H55L51 142L53 108L53 76L50 62L53 41L59 58L64 75Q66 79 69 76L67 60L61 32Q58 25 44 25V21"/>`;
+function muscles(n){const k=keys(n);if(!k)return"";const names=[...k].map(c=>MN[c]).join(", ");
+const side=(map,t,x)=>`<g transform="translate(${x} 0)"><g fill="#fff" stroke="#333" stroke-width="1.200">${OUT}</g><g fill="#c0533e">${[...k].map(c=>map[c]||"").join("")}</g><path d="M28 68H52L53 84H43L40 78L37 84H27Z" fill="#555" opacity="${/G/.test(k)&&map==BACK?.25:1}"/><text x="40" y="160" font-size="10" text-anchor="middle" fill="#333">${t}</text></g>`;
+return `<div class="mus"><svg viewBox="0 0 160 164" role="img" aria-label="שרירים פעילים: ${names}">${side(FRONT,"מלפנים",80)}${side(BACK,"מאחור",0)}</svg><small>${names}</small></div>`}
+const musDraw=draw;draw=()=>{musDraw();$("list").querySelectorAll("li").forEach(li=>li.querySelector("details").insertAdjacentHTML("beforeend",muscles(li.querySelector("summary").textContent)))};
+const musStep=gstep;gstep=()=>{musStep();const c=dlg.querySelector(".cols");if(c&&dlg.querySelector("#ga"))c.querySelector(".info").after(Object.assign(document.createElement("div"),{className:"muswrap",innerHTML:muscles(steps[i].name)}))};
+const AA="M50 28L41 48M50 28L59 48",CH="M50 28L62 42L72 46M72 46V82";
+Object.assign(NOTE,{"הטיות צוואר":"מצד לצד, לאט","סנטר לאחור":"לצוואר ולגרון, בעדינות","כפות ידיים":"פותחים וסוגרים","אמות":"מכופפים ומיישרים","הרמת עקבים":"לשוקיים","עקב לעכוז":"רגל אחר רגל","קרסוליים":"מסובבים כל כף רגל"});
+Object.assign(P,{
+"הטיות צוואר":["44,17|"+BD+AA,"56,17|"+BD+AA],
+"סנטר לאחור":["55,17|"+BD+AA,"47,16|"+BD+AA],
+"כפות ידיים":[LG+"M50 28L58 42L74 38M50 28L54 44L70 44",LG+"M50 28L58 42L70 30M50 28L54 44L66 52"],
+"אמות":[LG+"M50 28L52 44L68 42",LG+"M50 28L52 44L60 28"],
+"הרמת עקבים":P["עליות על קצות האצבעות"],
+"עקב לעכוז":[LG+"M50 28L58 42L66 40","50,16|M50 22V50L53 66L55 82M50 50L48 68L32 58M50 28L58 42L66 40"],
+"קרסוליים":["50,16|M50 22V50L47 66L45 82M50 50L64 62L72 72"+CH,"50,16|M50 22V50L47 66L45 82M50 50L64 62L60 76"+CH]});
+MU.SAQHGK=MU.SQHK;delete MU.SQHK;
+const HD='<ellipse cx="50" cy="28" rx="11" ry="14"/>';
+const bust=(n,body,neck,anim,type,values)=>`<svg class="fig move" viewBox="0 0 100 90" role="img" aria-label="הנפשה: ${n}"><g fill="#fff" stroke="#111" stroke-width="1.300" stroke-linejoin="round">${body}<g>${neck}${HD}<animateTransform attributeName="transform" type="${type}" values="${values}" dur="6s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1"/></g></g></svg>`;
+const baseFig=fig;fig=n=>{
+if(n=="הטיות צוואר")return bust(n,'<path d="M14 90Q14 60 30 55Q42 52 44 49H56Q58 52 70 55Q86 60 86 90"/>','<path d="M45 38V52Q50 55 55 52V38"/>',0,"rotate","0 50 50;20 50 50;0 50 50;-20 50 50;0 50 50");
+if(n=="סנטר לאחור")return bust(n,'<path d="M34 90Q32 58 44 50H55Q68 58 66 90"/>','<path d="M45 38L43 53H56L55 38"/>',0,"translate","4 0;4 0;-3 0;-3 0;4 0");
+return baseFig(n)};
+const SM='repeatCount="indefinite" calcMode="spline"',KS=k=>`keySplines="${Array(k).fill(".4 0 .6 1").join(";")}"`;
+const tr=(type,values,dur)=>`<animateTransform attributeName="transform" type="${type}" values="${values}" dur="${dur}s" ${SM} ${KS(values.split(";").length-1)}/>`;
+const close=(n,inner)=>`<svg class="fig move" viewBox="0 0 100 90" role="img" aria-label="הנפשה: ${n}"><g fill="#fff" stroke="#111" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round">${inner}</g></svg>`;
+const fingers=[[37,28],[44.500,33],[52,31],[59.500,24]].map(([x,h])=>`<g transform="translate(${x} 50)"><g><rect x="-3.400" y="${-h}" width="6.800" height="${h+4}" rx="3.400"/>${tr("scale","1 1;1 .2;1 1",3)}</g></g>`).join("");
+const palm=fingers+'<path d="M33 49H63V66Q61 72 57 74V90H39V74Q33 68 33 60Z"/><g transform="translate(36 63)"><g><rect x="-3.500" y="-23" width="7" height="26" rx="3.500"/>'+tr("rotate","-48;62;-48",3)+'</g></g>';
+const FOOT='M31 62Q30 72 34 76H66V70Q56 69 48 62Z';
+const heels='<path d="M10 77H92" fill="none"/><g><path d="M32 6H47Q52 30 46 46L47 66H36L34 46Q27 30 32 6Z"/>'+tr("translate","0 0;5 -12;0 0",3)+'</g><g><path d="M32 62Q29 72 35 76H68V69Q57 68 48 62Z"/>'+tr("rotate","0 68 76;25 68 76;0 68 76",3)+'</g><path d="M68 69Q79 70 80 76H68Z"/>';
+const ankle='<path d="M33 4H47L46 60H36Z"/><g><path d="M35 56Q29 68 37 70L70 72Q77 70 72 65L47 56Q41 52 35 56Z"/>'+tr("rotate","-18 41 58;4 41 58;24 41 58;4 41 58;-18 41 58",4)+'</g><ellipse cx="80" cy="67" rx="8" ry="15" fill="none" stroke="#999" stroke-dasharray="3 3"/><circle r="3" fill="#b8964f" stroke="none"><animateMotion dur="4s" repeatCount="indefinite" path="M80 52a8 15 0 1 1 -.1 0"/></circle>';
+const nearFig=fig;fig=n=>n=="כפות ידיים"?close(n,palm):n=="הרמת עקבים"||n=="עליות על קצות האצבעות"?close(n,heels):n=="קרסוליים"?close(n,ankle):nearFig(n);
+const W1="שכיבות סמיכה רחבות מול קיר",W2="פרפר בשכיבה";
+HOW[W1]="כמו שכיבות סמיכה מול קיר, כשכפות הידיים רחבות יותר מהכתפיים. מתקרבים לקיר בגוף ישר ודוחפים חזרה. מדגיש את שרירי החזה.";
+HOW[W2]="שוכבים על הגב, ברכיים כפופות, משקולת קלה בכל יד מעל החזה. פותחים לאט לצדדים עם מרפקים כפופים קלות, ומקרבים חזרה.";
+P[W1]=P["שכיבות סמיכה מול קיר"];
+P[W2]=["14,74|M20 76H52L66 58L72 82M28 76L30 60L30 44|30,44","14,74|M20 76H52L66 58L72 82M28 76L34 70L44 66|44,66"];
+MU.CSA.push(W1,W2);GR[0].push(W1,W2);
+EX.arm.push([W1,W2],["שכיבות סמיכה על כיסא","שכיבות סמיכה על כיסא"]);
+const rz=document.createElement("section");rz.innerHTML='<h2>איפוס</h2><div class="row"><button>איפוס האימון של היום</button><button>מחיקת כל ההיסטוריה</button></div><p role="status"></p>';$("stats").closest("aside").append(rz);
+rz.querySelectorAll("button").forEach((b,k)=>{const label=b.textContent;let armed=0;b.onclick=()=>{if(!armed){b.textContent="לחץ שוב לאישור";armed=setTimeout(()=>{armed=0;b.textContent=label},4000);return}clearTimeout(armed);armed=0;b.textContent=label;
+if(k){st.log=[];st.perf={};st.pain=[]}else{const t=new Date().toDateString();st.log=st.log.filter(x=>new Date(x).toDateString()!=t);for(const n in st.perf){st.perf[n]=st.perf[n].filter(x=>new Date(x.t).toDateString()!=t);if(!st.perf[n].length)delete st.perf[n]}st.pain=st.pain.filter(x=>new Date(x.t).toDateString()!=t)}
+save();draw();rz.querySelector("p").textContent=k?"כל ההיסטוריה נמחקה":"האימון של היום אופס"}});
+draw();requestAnimationFrame(animate);
+                                               </script>
+</body>
+</html>
+
+<!-- Injection By NetFree -->
+<script src="//netfree.link/injection-script/go-payment.js" type="text/javascript" async ></script>
+<script src="//netfree.link/injection-script/popup-card-init.js" type="text/javascript" async ></script>
